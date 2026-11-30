@@ -94,9 +94,6 @@ export function PhotoGallery({
           <span>
             {id ? "Gunung Kawi, dalam bingkai" : "A closer look at Gunung Kawi"}
           </span>
-          <a href={photo.sourcePage} target="_blank" rel="noopener noreferrer">
-            {photo.author}, {photo.license}
-          </a>
         </figcaption>
       </figure>
       <div className="gallery-toolbar">
@@ -144,14 +141,7 @@ export function PhotoGallery({
               />
             </div>
             <figcaption>
-              {photo.alt[locale]}{" "}
-              <a
-                href={photo.sourcePage}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {photo.author}, {photo.license}
-              </a>
+              {photo.alt[locale]}
             </figcaption>
           </figure>
         )}

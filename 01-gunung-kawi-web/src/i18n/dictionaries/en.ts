@@ -105,6 +105,7 @@ export const en: Dictionary = {
     },
   },
   locationPage: {
+    geoTitle: "Geographic Position",
     addressLabel: "Address",
     coordinatesLabel: "Coordinates",
     mapTitle: "Find it on the map",

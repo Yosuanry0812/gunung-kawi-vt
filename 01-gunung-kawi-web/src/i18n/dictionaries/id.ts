@@ -102,6 +102,7 @@ export const id = {
     },
   },
   locationPage: {
+    geoTitle: "Posisi Geografis",
     addressLabel: "Alamat",
     coordinatesLabel: "Koordinat",
     mapTitle: "Temukan di peta",

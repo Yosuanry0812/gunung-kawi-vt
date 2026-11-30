@@ -6,8 +6,8 @@
   --muted: #dce1dc;
   --gold: #d8b548;
   --gold-light: #f4d98c;
-  --panel: rgb(27 40 32 / 94%);
-  --border: rgb(224 228 212 / 22%);
+  --panel: rgb(14 26 18 / 68%);
+  --border: rgb(255 255 255 / 28%);
   --radius: 20px;
 }
 @theme inline {
@@ -183,6 +183,7 @@ main {
   border-radius: var(--radius);
   padding: 30px;
   box-shadow: 0 8px 28px rgb(0 0 0 / 12%);
+  backdrop-filter: blur(14px) saturate(1.1);
 }
 .glass-panel p {
   color: #fff;
@@ -221,13 +222,14 @@ main {
 .backdrop-shade {
   position: absolute;
   inset: 0;
-  background: rgb(5 10 7 / 71%);
+  background: rgb(6 12 8 / 34%);
 }
 .backdrop-shade::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgb(4 9 6 / 22%), transparent 60%);
+  background: linear-gradient(180deg, rgb(4 9 6 / 38%), transparent 28%),
+    linear-gradient(0deg, rgb(4 9 6 / 30%), transparent 55%);
 }
 
 /* Transparent header and mobile navigation. */
@@ -339,17 +341,6 @@ main {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 5px;
-}
-.header-cta {
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 0 12px;
-  font-size: 12px;
-  color: #182017;
-  background: var(--gold);
-  border-radius: 5px;
 }
 .menu-toggle {
   display: none;
@@ -1535,9 +1526,6 @@ main {
     display: flex;
     margin-left: auto;
   }
-  .header-actions .header-cta {
-    display: none;
-  }
   .menu-open .header-actions {
     display: none;
   }
@@ -1707,20 +1695,22 @@ main {
   max-width: 34em;
 }
 .place-facts {
+  list-style: none;
+  padding: 0;
   margin: 0;
   display: grid;
   gap: 0;
 }
-.place-facts > div {
+.place-facts > li {
   padding: 16px 0;
   border-top: 1px solid rgb(255 255 255 / 30%);
 }
-.place-facts dt {
+.place-facts h3 {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-.place-facts dd {
+.place-facts p {
   margin: 6px 0 0;
   font-size: 16px;
 }
@@ -1884,6 +1874,160 @@ main {
   z-index: 1;
 }
 
+/* Halaman lokasi: kartu info + foto, lalu kartu peta. */
+.place-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  padding: clamp(24px, 3.5vw, 40px);
+}
+.place-info h2 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+.place-info .place-lead {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 16px;
+  max-width: none;
+}
+.place-info .place-facts {
+  margin-top: 26px;
+  gap: 20px;
+}
+.place-info .place-facts > li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 0;
+  border-top: 0;
+}
+.place-info .place-facts svg {
+  flex: 0 0 auto;
+  margin-top: 4px;
+}
+.place-info .place-facts h3 {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.place-info .place-facts p {
+  line-height: 1.6;
+}
+.place-info .place-facts a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.place-photo {
+  min-height: 340px;
+  height: 100%;
+}
+.place-map {
+  padding: clamp(20px, 3vw, 32px);
+}
+@media (max-width: 1000px) {
+  .place-card {
+    grid-template-columns: 1fr;
+  }
+  .place-info .place-lead {
+    font-size: 15px;
+  }
+}
+
+/* Latar lebih terang: teks langsung di atas foto diberi bayangan lembut. */
+.page-hero h1,
+.page-hero p,
+.page-hero .eyebrow {
+  text-shadow: 0 2px 18px rgb(0 0 0 / 55%);
+}
+.site-header:not(.is-scrolled):not(.menu-open) {
+  background: linear-gradient(180deg, rgb(9 15 11 / 55%), rgb(9 15 11 / 0%));
+}
+
+/* Virtual tour: tiap bagian berupa kotak kaca agar teks jelas terbaca. */
+.tour {
+  gap: 28px;
+}
+.tour-stage {
+  gap: 28px;
+}
+.tour-viewer-note {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+.tour-panel {
+  padding: clamp(22px, 3vw, 32px);
+}
+.tour-features-list {
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.tour-features-head {
+  align-self: start;
+}
+.tour-features-head p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.tour-features-list > ol {
+  grid-column: 2;
+  grid-row: auto;
+  gap: 18px;
+}
+.tour-features-list li {
+  padding: 22px 24px;
+  border-top: 1px solid var(--border);
+}
+.tour-features-list li p {
+  line-height: 1.7;
+}
+.tour-points {
+  padding: clamp(22px, 3vw, 32px);
+}
+.tour-points ul {
+  gap: 14px;
+}
+.tour-points li {
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 9%);
+}
+.tour-points li span {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 32px;
+  border-radius: 9px;
+  background: #d8b54826;
+  border: 1px solid #d8b54866;
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .tour-features-list {
+    grid-template-columns: 1fr;
+  }
+  .tour-features-list > ol {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .tour-points ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .tour-points ul,
+  .tour-features-list > ol {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Tombol Virtual Tour: harus tampak jelas sebagai tombol, juga saat nonaktif. */
 .tour-panel .button,
 .tour-panel .button-disabled {
@@ -1911,93 +2055,4 @@ main {
 }
 .tour-panel .tour-status > small {
   font-size: 14px;
-}
-
-/* Virtual Tour: dua baris, kiri 1 bagian, kanan 2 bagian (foto + teks, judul + pratinjau). */
-.tour-layout {
-  display: grid;
-  gap: clamp(28px, 5vw, 64px);
-  max-width: 1480px;
-}
-.tour-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
-  gap: clamp(20px, 3vw, 40px);
-  align-items: start;
-}
-.tour-photo {
-  min-height: 0;
-  aspect-ratio: 3 / 2;
-  height: auto;
-}
-.tour-intro {
-  min-height: 100%;
-  padding: clamp(22px, 3vw, 30px);
-}
-.tour-intro p {
-  font-size: 16px;
-  line-height: 1.8;
-  text-align: justify;
-  hyphens: auto;
-}
-.tour-label {
-  display: grid;
-  place-items: center;
-  padding: clamp(22px, 3vw, 34px);
-  text-align: center;
-}
-.tour-label h2 {
-  font-size: clamp(26px, 2.6vw, 34px);
-}
-.tour-preview {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  min-width: 0;
-  padding: clamp(18px, 2.4vw, 30px);
-}
-.tour-preview-photo {
-  min-height: 0;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border-radius: 6px;
-}
-.tour-preview .tour-launch {
-  padding-top: 0;
-  display: grid;
-  justify-items: center;
-}
-.tour-preview .tour-status {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-.tour-preview .tour-status > small {
-  display: none;
-}
-.tour-preview .button,
-.tour-preview .button-disabled {
-  width: auto;
-  min-height: 48px;
-  margin-top: 4px;
-  padding: 12px 22px;
-  border-radius: 6px;
-}
-@media (max-width: 900px) {
-  .tour-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .tour-intro p {
-    text-align: left;
-  }
-}
-.visitor-row > *,
-.visitor-card h2,
-.visitor-tips li span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.visitor-visual .media-panel {
-  min-height: 0;
-  width: 100%;
 }

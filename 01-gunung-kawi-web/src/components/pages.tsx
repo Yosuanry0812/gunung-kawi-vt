@@ -4,6 +4,7 @@ import { historyRows } from "@/content/history";
 import { media } from "@/content/media";
 import { photographByPath } from "@/content/photography";
 import { locationConfig } from "@/content/locations";
+import { Compass, MapPin } from "lucide-react";
 import { MediaPanel, SiteBackdrop } from "./media-panel";
 import { MapPanel } from "./map-panel";
 import { PhotoGallery } from "./photo-gallery";
@@ -103,22 +104,46 @@ export function LocationPage({ locale }: { locale: Locale }) {
       <SiteBackdrop name="rice" />
       <PageHero locale={locale} page="location" />
       <section className="container page-content place">
-        <Reveal className="place-intro">
-          <p className="place-lead">{d.home.locationText}</p>
-          <dl className="place-facts">
-            <div>
-              <dt>{d.locationPage.addressLabel}</dt>
-              <dd>{d.locationPage.mapDescription}</dd>
-            </div>
-            <div>
-              <dt>{d.locationPage.coordinatesLabel}</dt>
-              <dd>
-                {latitude.toFixed(4)}, {longitude.toFixed(4)}
-              </dd>
-            </div>
-          </dl>
+        <Reveal className="glass-panel place-card">
+          <div className="place-info">
+            <h2>{d.locationPage.geoTitle}</h2>
+            <p className="place-lead">{d.home.locationText}</p>
+            <ul className="place-facts">
+              <li>
+                <MapPin size={22} aria-hidden="true" />
+                <div>
+                  <h3>{d.locationPage.addressLabel}</h3>
+                  <p>{d.locationPage.mapDescription}</p>
+                </div>
+              </li>
+              <li>
+                <Compass size={22} aria-hidden="true" />
+                <div>
+                  <h3>{d.locationPage.coordinatesLabel}</h3>
+                  <p>
+                    <a
+                      href={locationConfig.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {latitude.toFixed(4)}, {longitude.toFixed(4)}
+                    </a>
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <MediaPanel
+            name="introduction"
+            locale={locale}
+            className="place-photo"
+            caption={
+              photographByPath.get(media.introduction.src)?.alt[locale] ??
+              d.home.heroCaption
+            }
+          />
         </Reveal>
-        <Reveal className="place-map">
+        <Reveal className="glass-panel place-map" delay={0.08}>
           <MapPanel locale={locale} />
         </Reveal>
       </section>

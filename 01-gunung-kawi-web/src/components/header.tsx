@@ -145,13 +145,6 @@ export function Header({ locale }: { locale: Locale }) {
         </nav>
         <div className="header-actions">
           {languages}
-          <Link
-            className="header-cta"
-            href={href(locale, "tour")}
-            aria-label={`${d.nav.tour} 360°`}
-          >
-            360° <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
         </div>
         <button
           ref={toggleRef}

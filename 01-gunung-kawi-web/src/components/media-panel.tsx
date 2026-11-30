@@ -31,14 +31,6 @@ export function MediaPanel({
           priority={priority}
           label={d.common.zoomPhoto}
           closeLabel={d.common.closePhoto}
-          credit={
-            photograph
-              ? {
-                  href: photograph.sourcePage,
-                  text: `${d.common.photoCredit}: ${photograph.author}, ${photograph.license}`,
-                }
-              : undefined
-          }
         />
       ) : (
         <div className="media-placeholder">
@@ -52,15 +44,6 @@ export function MediaPanel({
       {caption && (
         <figcaption>
           <span>{caption}</span>
-          {photograph && (
-            <a
-              href={photograph.sourcePage}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {d.common.photoCredit}: {photograph.author}, {photograph.license}
-            </a>
-          )}
         </figcaption>
       )}
     </figure>
