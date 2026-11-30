@@ -2056,3 +2056,218 @@ main {
 .tour-panel .tour-status > small {
   font-size: 14px;
 }
+
+/* Informasi Pengunjung: foto di kiri, kartu kaca di kanan */
+.visitor-content {
+  display: grid;
+  gap: 56px;
+}
+.visitor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.75fr);
+  gap: 48px;
+  align-items: center;
+}
+.visitor-visual .media-panel {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: 14px;
+}
+.visitor-row:nth-child(3n + 2) .visitor-visual .media-panel {
+  aspect-ratio: 1 / 1;
+}
+.visitor-row:nth-child(3n) .visitor-visual .media-panel {
+  aspect-ratio: 4 / 5;
+}
+.visitor-card {
+  padding: 34px 32px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 55%);
+}
+.visitor-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.visitor-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 999px;
+  color: var(--gold-light);
+  background: rgb(216 181 72 / 16%);
+  border: 1px solid rgb(216 181 72 / 55%);
+}
+.glass-panel .visitor-label {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.visitor-label span {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.visitor-card h2 {
+  margin-top: 18px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.glass-panel .visitor-text {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.85;
+  text-align: justify;
+  hyphens: auto;
+}
+.visitor-tips {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+}
+.visitor-tips li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.visitor-tips svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--gold-light);
+}
+@media (max-width: 1000px) {
+  .visitor-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 800px) {
+  .visitor-content {
+    gap: 40px;
+  }
+  .visitor-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .visitor-visual .media-panel,
+  .visitor-row:nth-child(3n + 2) .visitor-visual .media-panel,
+  .visitor-row:nth-child(3n) .visitor-visual .media-panel {
+    aspect-ratio: 16 / 10;
+  }
+  .visitor-card {
+    padding: 26px 22px;
+  }
+  .visitor-card h2 {
+    font-size: 21px;
+  }
+  .glass-panel .visitor-text {
+    text-align: left;
+  }
+}
+.visitor-hero .eyebrow {
+  display: none;
+}
+.visitor-hero h1 span {
+  color: var(--gold);
+}
+
+/* Virtual Tour: dua baris, kiri 1 bagian, kanan 2 bagian (foto + teks, judul + pratinjau). */
+.tour-layout {
+  display: grid;
+  gap: clamp(28px, 5vw, 64px);
+  max-width: 1480px;
+}
+.tour-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.tour-photo {
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  height: auto;
+}
+.tour-intro {
+  min-height: 100%;
+  padding: clamp(22px, 3vw, 30px);
+}
+.tour-intro p {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+  hyphens: auto;
+}
+.tour-label {
+  display: grid;
+  place-items: center;
+  padding: clamp(22px, 3vw, 34px);
+  text-align: center;
+}
+.tour-label h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+.tour-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.tour-preview-photo {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 6px;
+}
+.tour-preview .tour-launch {
+  padding-top: 0;
+  display: grid;
+  justify-items: center;
+}
+.tour-preview .tour-status {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.tour-preview .tour-status > small {
+  display: none;
+}
+.tour-preview .button,
+.tour-preview .button-disabled {
+  width: auto;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 12px 22px;
+  border-radius: 6px;
+}
+@media (max-width: 900px) {
+  .tour-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tour-intro p {
+    text-align: left;
+  }
+}
+.visitor-row > *,
+.visitor-card h2,
+.visitor-tips li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.visitor-visual .media-panel {
+  min-height: 0;
+  width: 100%;
+}

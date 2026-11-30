@@ -4,6 +4,7 @@ export const en: Dictionary = {
     home: "Home",
     history: "History",
     location: "Location",
+    information: "Information",
     tour: "Virtual Tour",
   },
   common: {
@@ -96,6 +97,13 @@ export const en: Dictionary = {
       description:
         "Locate Gunung Kawi Tampaksiring and get to know the route before your visit.",
     },
+    information: {
+      eyebrow: "Before you visit",
+      title: "Visitor",
+      accent: "Information",
+      description:
+        "Everything you need to know to plan a smooth and respectful visit to Gunung Kawi Tampaksiring.",
+    },
     tour: {
       eyebrow: "A 360° experience",
       title: "Virtual Tour of",
@@ -161,6 +169,7 @@ export const en: Dictionary = {
     home: "Gunung Kawi: Cultural Heritage and Virtual Tour",
     history: "The History of Gunung Kawi",
     location: "Gunung Kawi Tampaksiring Location",
+    information: "Gunung Kawi Visitor Information",
     tour: "Gunung Kawi 360° Virtual Tour",
   },
 };

@@ -4,7 +4,22 @@ import { historyRows } from "@/content/history";
 import { media } from "@/content/media";
 import { photographByPath } from "@/content/photography";
 import { locationConfig } from "@/content/locations";
-import { Compass, MapPin } from "lucide-react";
+import {
+  visitorGuidelines,
+  type VisitorIcon,
+} from "@/content/visitor-guidelines";
+import {
+  Camera,
+  Check,
+  Compass,
+  Footprints,
+  HandHeart,
+  Landmark,
+  MapPin,
+  Moon,
+  Shirt,
+  type LucideIcon,
+} from "lucide-react";
 import { MediaPanel, SiteBackdrop } from "./media-panel";
 import { MapPanel } from "./map-panel";
 import { PhotoGallery } from "./photo-gallery";
@@ -38,14 +53,16 @@ export function HomePage({ locale }: { locale: Locale }) {
 function PageHero({
   locale,
   page,
+  className = "",
 }: {
   locale: Locale;
   page: Exclude<PageKey, "home">;
+  className?: string;
 }) {
   const d = dictionary(locale);
   const content = d.pages[page];
   return (
-    <section className="page-hero">
+    <section className={`page-hero ${className}`.trim()}>
       <div className="container">
         <Reveal>
           <Eyebrow>{content.eyebrow}</Eyebrow>
@@ -146,6 +163,58 @@ export function LocationPage({ locale }: { locale: Locale }) {
         <Reveal className="glass-panel place-map" delay={0.08}>
           <MapPanel locale={locale} />
         </Reveal>
+      </section>
+    </>
+  );
+}
+
+const visitorIcons: Record<VisitorIcon, LucideIcon> = {
+  shirt: Shirt,
+  moon: Moon,
+  hands: HandHeart,
+  landmark: Landmark,
+  footprints: Footprints,
+  camera: Camera,
+};
+
+export function InformationPage({ locale }: { locale: Locale }) {
+  return (
+    <>
+      <SiteBackdrop name="historyTemples" />
+      <PageHero locale={locale} page="information" className="visitor-hero" />
+      <section className="container page-content visitor-content">
+        {visitorGuidelines.map((item, index) => {
+          const content = item.content[locale];
+          const Icon = visitorIcons[item.icon];
+          return (
+            <article className="visitor-row" key={item.icon}>
+              <Reveal className="visitor-visual">
+                <MediaPanel name={item.image} locale={locale} />
+              </Reveal>
+              <Reveal className="glass-panel visitor-card" delay={0.08}>
+                <div className="visitor-card-head">
+                  <span className="visitor-icon" aria-hidden="true">
+                    <Icon size={22} strokeWidth={1.6} />
+                  </span>
+                  <p className="visitor-label">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {content.label}
+                  </p>
+                </div>
+                <h2>{content.title}</h2>
+                <p className="visitor-text">{content.text}</p>
+                <ul className="visitor-tips">
+                  {content.tips.map((tip) => (
+                    <li key={tip}>
+                      <Check size={16} strokeWidth={2.2} aria-hidden="true" />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </article>
+          );
+        })}
       </section>
     </>
   );

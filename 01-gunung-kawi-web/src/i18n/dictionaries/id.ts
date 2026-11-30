@@ -3,6 +3,7 @@ export const id = {
     home: "Beranda",
     history: "Sejarah",
     location: "Lokasi",
+    information: "Informasi",
     tour: "Virtual Tour",
   },
   common: {
@@ -93,6 +94,13 @@ export const id = {
       description:
         "Temukan Gunung Kawi Tampaksiring dan kenali perjalanan menuju kawasannya.",
     },
+    information: {
+      eyebrow: "Sebelum berkunjung",
+      title: "Informasi",
+      accent: "Pengunjung",
+      description:
+        "Semua yang perlu Anda ketahui untuk merencanakan kunjungan yang lancar dan penuh hormat ke Gunung Kawi Tampaksiring.",
+    },
     tour: {
       eyebrow: "Pengalaman 360°",
       title: "Virtual Tour",
@@ -158,6 +166,7 @@ export const id = {
     home: "Gunung Kawi: Warisan Budaya dan Virtual Tour",
     history: "Sejarah Gunung Kawi",
     location: "Lokasi Gunung Kawi Tampaksiring",
+    information: "Informasi Pengunjung Gunung Kawi",
     tour: "Virtual Tour 360° Gunung Kawi",
   },
 };

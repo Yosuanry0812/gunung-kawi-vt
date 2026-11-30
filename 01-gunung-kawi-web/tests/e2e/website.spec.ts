@@ -7,6 +7,8 @@ const routes = [
   "/en/history",
   "/id/lokasi",
   "/en/location",
+  "/id/informasi",
+  "/en/visitor-information",
   "/id/virtual-tour",
   "/en/virtual-tour",
 ];
@@ -120,6 +122,7 @@ test("locale switch preserves the equivalent page", async ({ page }) => {
     ["/id", "/en"],
     ["/id/sejarah", "/en/history"],
     ["/id/lokasi", "/en/location"],
+    ["/id/informasi", "/en/visitor-information"],
     ["/id/virtual-tour", "/en/virtual-tour"],
   ]) {
     await page.goto(id);
@@ -505,4 +508,17 @@ test("every photo on inner pages opens in a pop-up and closes", async ({
   await page.goto("/id");
   await page.locator(".gallery-photo img").first().click();
   await expect(page.locator("dialog.photo-dialog[open]")).toBeVisible();
+});
+test("visitor information page lists guidelines with photos", async ({
+  page,
+}) => {
+  await page.goto("/id/informasi");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Informasi Pengunjung" }),
+  ).toBeVisible();
+  await expect(page.locator(".visitor-row")).toHaveCount(6);
+  await expect(page.locator(".visitor-row img").first()).toBeVisible();
+  await expect(
+    page.locator(".desktop-nav").getByRole("link", { name: "Informasi" }),
+  ).toHaveAttribute("href", "/id/informasi");
 });
