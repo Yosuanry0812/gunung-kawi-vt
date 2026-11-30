@@ -3,12 +3,11 @@ import { type Locale, type PageKey } from "@/i18n/routing";
 import { historyRows } from "@/content/history";
 import { media } from "@/content/media";
 import { photographByPath } from "@/content/photography";
-import { locationConfig, scenes } from "@/content/locations";
-import { tourFeatures } from "@/content/visitor-information";
+import { locationConfig } from "@/content/locations";
 import { MediaPanel, SiteBackdrop } from "./media-panel";
 import { MapPanel } from "./map-panel";
 import { PhotoGallery } from "./photo-gallery";
-import { Eyebrow, PageLink } from "./shared";
+import { Eyebrow } from "./shared";
 import { Reveal } from "./reveal";
 import { VirtualTourLaunchButton } from "./virtual-tour-launch-button";
 
@@ -133,50 +132,28 @@ export function TourPage({ locale }: { locale: Locale }) {
     <>
       <SiteBackdrop />
       <PageHero locale={locale} page="tour" />
-      <section className="container page-content tour">
-        <div className="tour-stage">
-          <Reveal className="tour-viewer">
-            <PhotoGallery locale={locale} />
-            <p className="tour-viewer-note">{d.tourPage.previewLabel}</p>
-          </Reveal>
-          <Reveal className="tour-panel" delay={0.08}>
-            <h2>{d.tourPage.previewTitle}</h2>
-            <p>{d.tourPage.previewText}</p>
-            <VirtualTourLaunchButton locale={locale} />
-            <h3>{d.tourPage.howTitle}</h3>
-            <ol>
-              {d.tourPage.instructions.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ol>
-          </Reveal>
-        </div>
-        <Reveal className="tour-features-list">
-          <h2>{d.tourPage.featuresTitle}</h2>
-          <p>{d.tourPage.featuresNote}</p>
-          <ol>
-            {tourFeatures[locale].map(([title, text]) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="container page-content tour-layout">
+        <Reveal className="tour-row">
+          <MediaPanel name="introduction" locale={locale} className="tour-photo" />
+          <div className="glass-panel tour-intro">
+            <p>{d.tourPage.intro}</p>
+          </div>
         </Reveal>
-        <Reveal className="tour-points">
-          <h2>{d.tourPage.inventoryTitle}</h2>
-          <p>{d.tourPage.inventoryNote}</p>
-          <ul>
-            {scenes.map((scene) => (
-              <li key={scene.sceneId}>
-                <span>{scene.sceneId}</span>
-                {locale === "id" ? scene.nameId : scene.nameEn}
-              </li>
-            ))}
-          </ul>
-          <PageLink locale={locale} page="home" variant="text">
-            {d.common.back}
-          </PageLink>
+        <Reveal className="tour-row" delay={0.08}>
+          <div className="glass-panel tour-label">
+            <h2>{d.tourPage.panoramaTitle}</h2>
+          </div>
+          <div className="glass-panel tour-panel tour-preview">
+            <MediaPanel
+              name="historyTemples"
+              locale={locale}
+              className="tour-preview-photo"
+              caption={d.tourPage.previewLabel}
+            />
+            <div className="tour-launch">
+              <VirtualTourLaunchButton locale={locale} />
+            </div>
+          </div>
         </Reveal>
       </section>
     </>

@@ -1883,3 +1883,121 @@ main {
 .media-panel figcaption {
   z-index: 1;
 }
+
+/* Tombol Virtual Tour: harus tampak jelas sebagai tombol, juga saat nonaktif. */
+.tour-panel .button,
+.tour-panel .button-disabled {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
+}
+.tour-panel .button-gold {
+  border-color: #f4d98c;
+}
+.tour-panel .button-disabled {
+  color: #1a2119;
+  background: linear-gradient(180deg, #e6c75e, #c9a63b);
+  border: 1px solid #f4d98c;
+  opacity: 0.92;
+  cursor: not-allowed;
+}
+.tour-panel .tour-status > p {
+  font-size: 17px;
+}
+.tour-panel .tour-status > small {
+  font-size: 14px;
+}
+
+/* Virtual Tour: dua baris, kiri 1 bagian, kanan 2 bagian (foto + teks, judul + pratinjau). */
+.tour-layout {
+  display: grid;
+  gap: clamp(28px, 5vw, 64px);
+  max-width: 1480px;
+}
+.tour-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.tour-photo {
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  height: auto;
+}
+.tour-intro {
+  min-height: 100%;
+  padding: clamp(22px, 3vw, 30px);
+}
+.tour-intro p {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+  hyphens: auto;
+}
+.tour-label {
+  display: grid;
+  place-items: center;
+  padding: clamp(22px, 3vw, 34px);
+  text-align: center;
+}
+.tour-label h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+.tour-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.tour-preview-photo {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 6px;
+}
+.tour-preview .tour-launch {
+  padding-top: 0;
+  display: grid;
+  justify-items: center;
+}
+.tour-preview .tour-status {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.tour-preview .tour-status > small {
+  display: none;
+}
+.tour-preview .button,
+.tour-preview .button-disabled {
+  width: auto;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 12px 22px;
+  border-radius: 6px;
+}
+@media (max-width: 900px) {
+  .tour-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tour-intro p {
+    text-align: left;
+  }
+}
+.visitor-row > *,
+.visitor-card h2,
+.visitor-tips li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.visitor-visual .media-panel {
+  min-height: 0;
+  width: 100%;
+}
