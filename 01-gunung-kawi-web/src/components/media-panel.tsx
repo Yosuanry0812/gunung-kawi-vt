@@ -9,13 +9,11 @@ export function MediaPanel({
   name,
   locale,
   className = "",
-  caption,
   priority = false,
 }: {
   name: MediaKey;
   locale: Locale;
   className?: string;
-  caption?: string;
   priority?: boolean;
 }) {
   const item: { src: string | null; path: string; id: string } = media[name];
@@ -26,7 +24,7 @@ export function MediaPanel({
       {item.src ? (
         <ZoomablePhoto
           src={item.src}
-          alt={photograph?.alt[locale] ?? caption ?? d.common.photoAlt}
+          alt={photograph?.alt[locale] ?? d.common.photoAlt}
           sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1100px) 55vw, 620px"
           priority={priority}
           label={d.common.zoomPhoto}
@@ -40,11 +38,6 @@ export function MediaPanel({
             <span>{d.common.missingDetail}</span>
           </div>
         </div>
-      )}
-      {caption && (
-        <figcaption>
-          <span>{caption}</span>
-        </figcaption>
       )}
     </figure>
   );

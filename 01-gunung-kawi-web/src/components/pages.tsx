@@ -1,8 +1,6 @@
 import { dictionary } from "@/i18n";
 import { type Locale, type PageKey } from "@/i18n/routing";
 import { historyRows } from "@/content/history";
-import { media } from "@/content/media";
-import { photographByPath } from "@/content/photography";
 import { locationConfig } from "@/content/locations";
 import {
   visitorGuidelines,
@@ -77,7 +75,6 @@ function PageHero({
 }
 
 export function HistoryPage({ locale }: { locale: Locale }) {
-  const d = dictionary(locale);
   return (
     <>
       <SiteBackdrop name="history" />
@@ -100,10 +97,6 @@ export function HistoryPage({ locale }: { locale: Locale }) {
               <MediaPanel
                 name={row.image}
                 locale={locale}
-                caption={
-                  photographByPath.get(media[row.image].src)?.alt[locale] ??
-                  d.home.heroCaption
-                }
               />
             </Reveal>
           </div>
@@ -154,10 +147,6 @@ export function LocationPage({ locale }: { locale: Locale }) {
             name="introduction"
             locale={locale}
             className="place-photo"
-            caption={
-              photographByPath.get(media.introduction.src)?.alt[locale] ??
-              d.home.heroCaption
-            }
           />
         </Reveal>
         <Reveal className="glass-panel place-map" delay={0.08}>
@@ -242,7 +231,6 @@ export function TourPage({ locale }: { locale: Locale }) {
               name="historyTemples"
               locale={locale}
               className="tour-preview-photo"
-              caption={d.tourPage.previewLabel}
             />
             <div className="tour-launch">
               <VirtualTourLaunchButton locale={locale} />

@@ -423,30 +423,6 @@ main {
 .media-panel:hover > img {
   transform: scale(1.02);
 }
-.media-panel figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  gap: 3px;
-  padding: 12px 15px;
-  background: rgb(9 18 12 / 92%);
-  color: white;
-  font-size: 12px;
-  line-height: 1.5;
-}
-.media-panel figcaption > span {
-  font-weight: 500;
-}
-.media-panel figcaption a {
-  font-size: 10px;
-  color: #fff;
-  width: fit-content;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  min-height: 24px;
-  display: inline-flex;
-  align-items: center;
-}
 .media-placeholder {
   position: absolute;
   inset: 0;
@@ -1071,14 +1047,6 @@ main {
   .media-panel {
     border-radius: 12px;
   }
-  .media-panel figcaption {
-    font-size: 11px;
-    padding: 10px 12px;
-  }
-  .media-panel figcaption a {
-    font-size: 9px;
-    min-height: 24px;
-  }
   .page-hero {
     padding: 118px 0 36px;
   }
@@ -1359,14 +1327,10 @@ main {
 }
 .gallery-toolbar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   padding-top: 14px;
-}
-.gallery-toolbar > p {
-  font-size: 12px;
-  color: #fff;
 }
 .gallery-navigation {
   display: flex;
@@ -1406,16 +1370,6 @@ main {
 }
 .dialog-image img {
   object-fit: contain;
-}
-.photo-dialog figcaption {
-  margin: 12px auto 18px;
-  font-size: 12px;
-  text-align: center;
-}
-.photo-dialog figcaption a {
-  display: block;
-  text-decoration: underline;
-  padding: 8px;
 }
 .map-place {
   display: flex;
@@ -1638,9 +1592,6 @@ main {
   }
   .brand {
     font-size: 15px;
-  }
-  .gallery-toolbar > p {
-    font-size: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1866,12 +1817,8 @@ main {
 .gallery-photo {
   cursor: zoom-in;
 }
-.gallery-photo .gallery-control,
-.gallery-photo figcaption a {
+.gallery-photo .gallery-control {
   cursor: pointer;
-}
-.media-panel figcaption {
-  z-index: 1;
 }
 
 /* Halaman lokasi: kartu info + foto, lalu kartu peta. */

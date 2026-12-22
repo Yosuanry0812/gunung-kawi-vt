@@ -138,7 +138,6 @@ export const en: Dictionary = {
       "The Gunung Kawi Tampaksiring Virtual Tour invites you to explore the rock-cut temple complex in the Pakerisan River valley online. Through 360° panoramas, you can look around the site as if you were there, while learning about the history and culture it holds.",
     panoramaTitle: "360° Panorama",
     previewTitle: "An introduction before you explore",
-    previewLabel: "Site photograph, Not a 360° panorama",
     previewText:
       "The photographs on this page introduce Gunung Kawi. Interactive panoramas will follow once the 360° photography and tour production are complete.",
     featuresTitle: "Designed for meaningful discovery",

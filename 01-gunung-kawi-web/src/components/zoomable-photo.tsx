@@ -10,7 +10,6 @@ export function ZoomablePhoto({
   priority = false,
   label,
   closeLabel,
-  credit,
 }: {
   src: string;
   alt: string;
@@ -18,7 +17,6 @@ export function ZoomablePhoto({
   priority?: boolean;
   label: string;
   closeLabel: string;
-  credit?: { href: string; text: string };
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const previousOverflow = useRef("");
@@ -66,14 +64,6 @@ export function ZoomablePhoto({
             <div className="dialog-image">
               <Image src={src} alt={alt} fill sizes="95vw" quality={80} />
             </div>
-            <figcaption>
-              {alt}
-              {credit && (
-                <a href={credit.href} target="_blank" rel="noopener noreferrer">
-                  {credit.text}
-                </a>
-              )}
-            </figcaption>
           </figure>
         )}
       </dialog>

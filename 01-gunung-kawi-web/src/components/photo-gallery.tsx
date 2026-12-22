@@ -90,14 +90,8 @@ export function PhotoGallery({
         >
           <Expand size={18} aria-hidden="true" />
         </button>
-        <figcaption>
-          <span>
-            {id ? "Gunung Kawi, dalam bingkai" : "A closer look at Gunung Kawi"}
-          </span>
-        </figcaption>
       </figure>
       <div className="gallery-toolbar">
-        <p>{"Tampaksiring \u00b7 Bali"}</p>
         <div className="gallery-navigation">{controls}</div>
       </div>
       <dialog
@@ -140,9 +134,6 @@ export function PhotoGallery({
                 quality={75}
               />
             </div>
-            <figcaption>
-              {photo.alt[locale]}
-            </figcaption>
           </figure>
         )}
         <div className="gallery-navigation">{controls}</div>
