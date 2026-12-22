@@ -2011,26 +2011,19 @@ main {
 }
 .visitor-row {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.75fr);
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 32px;
+  align-items: stretch;
 }
 .visitor-visual .media-panel {
-  aspect-ratio: 4 / 3;
-  height: auto;
-  border-radius: 14px;
-}
-.visitor-row:nth-child(3n + 2) .visitor-visual .media-panel {
-  aspect-ratio: 1 / 1;
-}
-.visitor-row:nth-child(3n) .visitor-visual .media-panel {
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  border-radius: 16px;
 }
 .visitor-card {
-  padding: 34px 32px;
+  padding: clamp(28px, 3vw, 40px);
   border-radius: 16px;
-  background: rgb(255 255 255 / 10%);
-  border-color: rgb(255 255 255 / 55%);
+  background: rgb(10 20 14 / 82%);
+  border-color: rgb(255 255 255 / 28%);
 }
 .visitor-card-head {
   display: flex;
@@ -2064,15 +2057,17 @@ main {
 }
 .visitor-card h2 {
   margin-top: 18px;
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1.3;
+  text-wrap: balance;
 }
 .glass-panel .visitor-text {
-  margin-top: 14px;
+  margin-top: 12px;
+  max-width: 68ch;
   font-size: 16px;
-  line-height: 1.85;
-  text-align: justify;
-  hyphens: auto;
+  line-height: 1.75;
+  text-align: left;
+  text-wrap: pretty;
 }
 .visitor-tips {
   display: grid;
@@ -2108,9 +2103,8 @@ main {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .visitor-visual .media-panel,
-  .visitor-row:nth-child(3n + 2) .visitor-visual .media-panel,
-  .visitor-row:nth-child(3n) .visitor-visual .media-panel {
+  .visitor-visual .media-panel {
+    height: auto;
     aspect-ratio: 16 / 10;
   }
   .visitor-card {
@@ -2118,9 +2112,6 @@ main {
   }
   .visitor-card h2 {
     font-size: 21px;
-  }
-  .glass-panel .visitor-text {
-    text-align: left;
   }
 }
 .visitor-hero .eyebrow {
