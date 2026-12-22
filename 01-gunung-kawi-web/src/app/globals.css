@@ -2145,8 +2145,8 @@ main {
 .tour-intro p {
   font-size: 16px;
   line-height: 1.8;
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  text-wrap: pretty;
 }
 .tour-label {
   display: grid;
@@ -2155,6 +2155,7 @@ main {
   text-align: center;
 }
 .tour-label h2 {
+  text-wrap: balance;
   font-size: clamp(26px, 2.6vw, 34px);
 }
 .tour-preview {
@@ -2194,9 +2195,6 @@ main {
 @media (max-width: 900px) {
   .tour-row {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .tour-intro p {
-    text-align: left;
   }
 }
 .visitor-row > *,
