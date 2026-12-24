@@ -84,7 +84,7 @@ export const visitorGuidelines: VisitorGuideline[] = [
     },
   },
   {
-    image: "west",
+    image: "introduction",
     icon: "hands",
     content: {
       id: {
@@ -180,7 +180,7 @@ export const visitorGuidelines: VisitorGuideline[] = [
     },
   },
   {
-    image: "rice",
+    image: "hermitage",
     icon: "camera",
     content: {
       id: {

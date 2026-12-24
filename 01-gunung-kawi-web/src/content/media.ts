@@ -26,7 +26,15 @@ export const media = {
     path: "/images/location/sungai-pakerisan.jpg",
     id: "P03",
   },
-  hermitage: { src: null, path: "/images/history/pertapaan.jpg", id: "P06" },
+  hermitage: {
+    src: "/images/history/ceruk-pertapaan.webp",
+    path: "/images/history/pertapaan.jpg",
+    id: "P06",
+    alt: {
+      id: "Ceruk pertapaan yang dipahat pada tebing cadas di Gunung Kawi.",
+      en: "A hermitage niche carved into the rock cliff at Gunung Kawi.",
+    },
+  },
   rice: {
     src: "/images/reference/gunung-kawi-rice-fields.webp",
     path: "/images/location/persawahan.jpg",
