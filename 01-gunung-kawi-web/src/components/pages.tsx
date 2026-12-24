@@ -221,7 +221,7 @@ export function TourPage({ locale }: { locale: Locale }) {
   const d = dictionary(locale);
   return (
     <>
-      <SiteBackdrop />
+      <SiteBackdrop name="tourBackdrop" bright className="is-tour" />
       <PageHero locale={locale} page="tour" />
       <section className="container page-content tour-layout">
         <Reveal className="tour-row">

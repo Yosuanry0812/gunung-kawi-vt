@@ -69,6 +69,11 @@ export const media = {
     path: "/images/location/latar.jpg",
     id: "GK08",
   },
+  tourBackdrop: {
+    src: "/images/virtual-tour/latar-belakang-vt.webp",
+    path: "/images/virtual-tour/latar.jpg",
+    id: "GK09",
+  },
   terraces: {
     src: "/images/reference/gunung-kawi-terraces.webp",
     path: "/images/location/sawah-berundak.jpg",

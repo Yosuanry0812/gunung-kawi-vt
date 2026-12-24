@@ -2261,3 +2261,28 @@ main {
   min-height: 0;
   width: 100%;
 }
+
+/* Latar Virtual Tour: foto potret penuh layar; di layar lebar dipusatkan pada deretan candi. */
+.site-backdrop.is-tour .backdrop-shade {
+  background: transparent;
+}
+.site-backdrop.is-tour .backdrop-shade::after {
+  opacity: 0.45;
+}
+@media (min-aspect-ratio: 1/1) {
+  .site-backdrop.is-tour img {
+    object-position: center 56%;
+  }
+}
+.site-backdrop.is-tour ~ .page-hero {
+  background: radial-gradient(
+    closest-side,
+    rgb(4 10 6 / 42%),
+    rgb(4 10 6 / 22%) 60%,
+    transparent
+  );
+}
+.tour-intro {
+  display: grid;
+  align-content: center;
+}
