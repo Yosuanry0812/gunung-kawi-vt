@@ -230,10 +230,7 @@ export function TourPage({ locale }: { locale: Locale }) {
             <p>{d.tourPage.intro}</p>
           </div>
         </Reveal>
-        <Reveal className="tour-row" delay={0.08}>
-          <div className="glass-panel tour-label">
-            <h2>{d.tourPage.panoramaTitle}</h2>
-          </div>
+        <Reveal className="tour-row tour-row-single" delay={0.08}>
           <div className="glass-panel tour-panel tour-preview">
             <MediaPanel
               name="historyTemples"

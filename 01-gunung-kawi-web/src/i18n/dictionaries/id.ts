@@ -134,7 +134,6 @@ export const id = {
   tourPage: {
     intro:
       "Halaman Virtual Tour Gunung Kawi Tampaksiring mengajak Anda menjelajahi kompleks candi tebing di lembah Sungai Pakerisan secara daring. Melalui panorama 360°, Anda dapat melihat sudut demi sudut kawasan seolah berada di lokasi, sekaligus mengenal nilai sejarah dan budaya yang melekat padanya.",
-    panoramaTitle: "Kawasan Gunung Kawi",
     previewTitle: "Mengenal kawasan sebelum menjelajah",
     previewText:
       "Foto di halaman ini memperkenalkan kawasan Gunung Kawi. Panorama interaktif akan tersedia setelah dokumentasi 360° dan produksi tur selesai.",
