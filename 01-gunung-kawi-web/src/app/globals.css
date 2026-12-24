@@ -2320,6 +2320,76 @@ main {
   }
 }
 
+/* Ponsel: target sentuh sekitar 40px, huruf minimal 11px, foto tidak terpotong berlebihan. */
+@media (max-width: 600px) {
+  .brand {
+    min-height: 44px;
+  }
+  .brand small {
+    max-width: 150px;
+    font-size: 11px;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .languages a {
+    min-width: 40px;
+    font-size: 12px;
+  }
+  .hero-copy .eyebrow,
+  .gallery-tag {
+    font-size: 12px;
+  }
+  .gallery-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .place-facts a {
+    display: inline-block;
+    padding-block: 8px;
+  }
+  .site-backdrop.is-bright ~ .page-hero {
+    background: radial-gradient(
+      closest-side,
+      rgb(4 10 6 / 56%),
+      rgb(4 10 6 / 36%) 65%,
+      transparent
+    );
+  }
+  .photo-dialog {
+    width: 100%;
+    max-width: 100%;
+    padding: 60px 8px 8px;
+  }
+  .dialog-image {
+    height: min(70dvh, 650px);
+  }
+}
+@media (max-width: 370px) {
+  .container,
+  .header-inner.container {
+    width: calc(100% - 28px);
+  }
+  .header-inner.container {
+    gap: 4px;
+  }
+  .glass-panel {
+    padding: 18px;
+  }
+  .visitor-card {
+    padding: 20px 16px;
+  }
+  .visitor-tips {
+    padding-inline: 14px;
+  }
+  .page-hero h1 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .site-backdrop.is-bright .backdrop-shade::after {
+    background: linear-gradient(180deg, rgb(4 9 6 / 55%), transparent 40%);
+  }
+}
+
 /* Ponsel dimiringkan: header ringkas, foto tidak melebihi tinggi layar. */
 @media (orientation: landscape) and (max-height: 500px) {
   html {
@@ -2397,6 +2467,22 @@ main {
     width: 100%;
     height: calc(100svh - 84px);
     aspect-ratio: auto;
+  }
+}
+
+/* Layar sentuh (termasuk tablet dan ponsel miring): target sentuh cukup besar. */
+@media (pointer: coarse) {
+  .languages a {
+    min-width: 40px;
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .gallery-tag {
+    font-size: 12px;
+  }
+  .place-facts a {
+    display: inline-block;
+    padding-block: 8px;
   }
 }
 
