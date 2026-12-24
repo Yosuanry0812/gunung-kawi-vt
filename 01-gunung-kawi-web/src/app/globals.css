@@ -258,6 +258,22 @@ main {
   object-position: center 55%;
 }
 
+/* Latar Informasi: lebih terang, bayangan halus hanya di belakang judul. */
+.site-backdrop.is-info .backdrop-shade {
+  background: transparent;
+}
+.site-backdrop.is-info .backdrop-shade::after {
+  background: linear-gradient(180deg, rgb(4 9 6 / 55%), transparent 20%);
+}
+.site-backdrop.is-info ~ .page-hero {
+  background: radial-gradient(
+    closest-side,
+    rgb(4 10 6 / 60%),
+    rgb(4 10 6 / 34%) 60%,
+    transparent
+  );
+}
+
 /* Transparent header and mobile navigation. */
 .site-header {
   position: fixed;

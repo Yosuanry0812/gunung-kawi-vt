@@ -170,7 +170,7 @@ export function InformationPage({ locale }: { locale: Locale }) {
   const d = dictionary(locale);
   return (
     <>
-      <SiteBackdrop name="historyTemples" />
+      <SiteBackdrop name="historyTemples" bright className="is-info" />
       <PageHero locale={locale} page="information" className="visitor-hero" />
       <section className="container page-content visitor-content">
         {visitorGuidelines.map((item, index) => {
