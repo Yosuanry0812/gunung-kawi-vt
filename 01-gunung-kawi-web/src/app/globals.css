@@ -2296,3 +2296,113 @@ main {
   display: grid;
   align-content: center;
 }
+
+/* Tablet tegak: satu kolom agar foto tidak terjepit menjadi strip sempit. */
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1099px) {
+  .history-row,
+  .history-row.row-reverse,
+  .visitor-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .history-copy {
+    order: 1 !important;
+  }
+  .history-visual {
+    order: 2 !important;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .visitor-visual .media-panel {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Ponsel dimiringkan: header ringkas, foto tidak melebihi tinggi layar. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+  .header-inner.container {
+    height: 60px;
+  }
+  .brand-symbol {
+    width: 36px;
+    height: 36px;
+  }
+  .page-hero {
+    padding-top: 80px;
+    padding-bottom: 22px;
+  }
+  .page-hero h1 {
+    font-size: 30px;
+  }
+  .page-hero p {
+    margin-top: 8px;
+  }
+  .home-hero {
+    min-height: 0;
+    padding-top: 76px;
+    padding-bottom: 28px;
+  }
+  .hero-copy h1 {
+    font-size: 30px;
+  }
+  .gallery-photo,
+  .tour-photo,
+  .tour-preview-photo,
+  .place-photo,
+  .history-visual,
+  .visitor-visual .media-panel {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    width: min(100%, calc((100svh - 84px) * 16 / 9));
+    margin-inline: auto;
+    justify-self: center;
+  }
+  .history-visual .media-panel {
+    min-height: 0;
+  }
+  .map-canvas,
+  .map-consent {
+    min-height: 0;
+  }
+  .map-canvas iframe {
+    height: max(220px, calc(100svh - 96px));
+  }
+}
+/* Ponsel miring yang cukup lebar: teks dan foto berdampingan, foto menempel saat digulir. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
+  .history-row,
+  .visitor-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+  .history-row.row-reverse {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .history-row.row-reverse .history-visual {
+    order: 0 !important;
+  }
+  .history-visual,
+  .visitor-visual {
+    position: sticky;
+    top: 70px;
+    align-self: start;
+  }
+  .history-visual,
+  .visitor-visual .media-panel {
+    width: 100%;
+    height: calc(100svh - 84px);
+    aspect-ratio: auto;
+  }
+}
+
+/* Foto pertama Informasi: dua orang di sisi kiri tetap terlihat saat foto dipotong. */
+@media (max-width: 1099px) {
+  .visitor-row:first-child .visitor-visual img {
+    object-position: 18% center;
+  }
+}
