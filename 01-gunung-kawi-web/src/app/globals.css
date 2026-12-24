@@ -2018,7 +2018,7 @@ main {
 }
 .visitor-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 32px;
   align-items: stretch;
 }
@@ -2063,42 +2063,70 @@ main {
   font-variant-numeric: tabular-nums;
 }
 .visitor-card h2 {
-  margin-top: 18px;
+  margin-top: 20px;
+  padding-bottom: 18px;
   font-size: 26px;
   line-height: 1.3;
   text-wrap: balance;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
 }
-.glass-panel .visitor-text {
-  margin-top: 12px;
-  max-width: 68ch;
+.visitor-text {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.glass-panel .visitor-text p {
   font-size: 16px;
-  line-height: 1.75;
-  text-align: left;
+  line-height: 1.8;
   text-wrap: pretty;
 }
+@media (min-width: 1100px) {
+  .glass-panel .visitor-text p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
 .visitor-tips {
-  display: grid;
-  gap: 10px;
-  margin: 22px 0 0;
-  padding: 20px 0 0;
+  margin-top: 24px;
+  padding: 18px 20px 6px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 14%);
+}
+.visitor-tips h3 {
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.visitor-tips ul {
+  margin: 8px 0 0;
+  padding: 0;
   list-style: none;
-  border-top: 1px solid rgb(255 255 255 / 22%);
 }
 .visitor-tips li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 0;
   font-size: 15px;
   line-height: 1.6;
 }
+.visitor-tips li + li {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
 .visitor-tips svg {
-  flex: none;
-  margin-top: 4px;
+  box-sizing: content-box;
+  padding: 5px;
+  border-radius: 999px;
   color: var(--gold-light);
+  background: rgb(216 181 72 / 16%);
 }
 @media (max-width: 1000px) {
   .visitor-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     gap: 28px;
   }
 }

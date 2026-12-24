@@ -167,6 +167,7 @@ const visitorIcons: Record<VisitorIcon, LucideIcon> = {
 };
 
 export function InformationPage({ locale }: { locale: Locale }) {
+  const d = dictionary(locale);
   return (
     <>
       <SiteBackdrop name="historyTemples" />
@@ -191,15 +192,22 @@ export function InformationPage({ locale }: { locale: Locale }) {
                   </p>
                 </div>
                 <h2>{content.title}</h2>
-                <p className="visitor-text">{content.text}</p>
-                <ul className="visitor-tips">
-                  {content.tips.map((tip) => (
-                    <li key={tip}>
-                      <Check size={16} strokeWidth={2.2} aria-hidden="true" />
-                      <span>{tip}</span>
-                    </li>
+                <div className="visitor-text">
+                  {content.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
                   ))}
-                </ul>
+                </div>
+                <div className="visitor-tips">
+                  <h3>{d.common.tipsTitle}</h3>
+                  <ul>
+                    {content.tips.map((tip) => (
+                      <li key={tip}>
+                        <Check size={14} strokeWidth={2.6} aria-hidden="true" />
+                        <span>{tip}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </Reveal>
             </article>
           );

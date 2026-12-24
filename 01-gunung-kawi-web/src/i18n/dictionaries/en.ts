@@ -8,6 +8,7 @@ export const en: Dictionary = {
     tour: "Virtual Tour",
   },
   common: {
+    tipsTitle: "Things to keep in mind",
     skip: "Skip to content",
     menu: "Open menu",
     close: "Close menu",

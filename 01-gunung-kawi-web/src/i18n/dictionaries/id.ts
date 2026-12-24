@@ -7,6 +7,7 @@ export const id = {
     tour: "Virtual Tour",
   },
   common: {
+    tipsTitle: "Yang perlu diperhatikan",
     skip: "Lewati ke konten",
     menu: "Buka menu",
     close: "Tutup menu",
