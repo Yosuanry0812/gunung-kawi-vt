@@ -2017,7 +2017,7 @@ main {
   }
 }
 
-/* Tombol Virtual Tour: harus tampak jelas sebagai tombol, juga saat nonaktif. */
+/* Tombol Virtual Tour: emas saat aktif, pudar saat URL tur belum tersedia. */
 .tour-panel .button,
 .tour-panel .button-disabled {
   width: 100%;
@@ -2033,10 +2033,10 @@ main {
   border-color: #f4d98c;
 }
 .tour-panel .button-disabled {
-  color: #1a2119;
-  background: linear-gradient(180deg, #e6c75e, #c9a63b);
-  border: 1px solid #f4d98c;
-  opacity: 0.92;
+  color: rgb(255 255 255 / 62%);
+  background: rgb(255 255 255 / 8%);
+  border: 1px dashed rgb(255 255 255 / 35%);
+  box-shadow: none;
   cursor: not-allowed;
 }
 .tour-panel .tour-status > p {
