@@ -64,6 +64,11 @@ export const media = {
     path: "/images/history/pancuran-air.jpg",
     id: "GK06",
   },
+  location: {
+    src: "/images/location/latar-belakang-lokasi.webp",
+    path: "/images/location/latar.jpg",
+    id: "GK08",
+  },
   terraces: {
     src: "/images/reference/gunung-kawi-terraces.webp",
     path: "/images/location/sawah-berundak.jpg",

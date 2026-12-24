@@ -239,6 +239,25 @@ main {
   text-shadow: 0 1px 3px rgb(0 0 0 / 90%), 0 2px 18px rgb(0 0 0 / 75%);
 }
 
+/* Latar Lokasi: versi lanskap yang lebih terang agar foto tidak diperbesar berlebihan. */
+.site-backdrop.is-location .backdrop-shade {
+  background: transparent;
+}
+.site-backdrop.is-location .backdrop-shade::after {
+  opacity: 0.35;
+}
+.site-backdrop.is-location ~ .page-hero {
+  background: radial-gradient(
+    closest-side,
+    rgb(4 10 6 / 34%),
+    rgb(4 10 6 / 18%) 60%,
+    transparent
+  );
+}
+.site-backdrop.is-location img {
+  object-position: center 55%;
+}
+
 /* Transparent header and mobile navigation. */
 .site-header {
   position: fixed;

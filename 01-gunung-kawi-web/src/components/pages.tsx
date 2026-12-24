@@ -111,7 +111,7 @@ export function LocationPage({ locale }: { locale: Locale }) {
   const { latitude, longitude } = locationConfig.coordinates;
   return (
     <>
-      <SiteBackdrop name="rice" />
+      <SiteBackdrop name="location" bright className="is-location" />
       <PageHero locale={locale} page="location" />
       <section className="container page-content place">
         <Reveal className="glass-panel place-card">

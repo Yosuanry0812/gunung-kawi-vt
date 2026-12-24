@@ -51,14 +51,16 @@ export function MediaPanel({
 export function SiteBackdrop({
   name = "hero",
   bright = false,
+  className = "",
 }: {
   name?: MediaKey;
   bright?: boolean;
+  className?: string;
 }) {
   const item: { src: string | null } = media[name];
   return (
     <div
-      className={`site-backdrop ${bright ? "is-bright" : ""}`}
+      className={`site-backdrop ${bright ? "is-bright" : ""} ${className}`}
       aria-hidden="true"
     >
       {item.src && (
