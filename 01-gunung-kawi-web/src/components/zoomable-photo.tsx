@@ -40,7 +40,14 @@ export function ZoomablePhoto({
         onClick={show}
         aria-label={`${label}: ${alt}`}
       >
-        <Image src={src} alt={alt} fill sizes={sizes} preload={priority} />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+        />
       </button>
       <dialog
         ref={dialog}
@@ -62,7 +69,7 @@ export function ZoomablePhoto({
         {open && (
           <figure>
             <div className="dialog-image">
-              <Image src={src} alt={alt} fill sizes="95vw" quality={80} />
+              <Image src={src} alt={alt} fill sizes="95vw" />
             </div>
           </figure>
         )}

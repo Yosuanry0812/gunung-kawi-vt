@@ -97,6 +97,7 @@ export function HistoryPage({ locale }: { locale: Locale }) {
               <MediaPanel
                 name={row.image}
                 locale={locale}
+                priority={index === 0}
               />
             </Reveal>
           </div>
@@ -147,6 +148,7 @@ export function LocationPage({ locale }: { locale: Locale }) {
             name="introduction"
             locale={locale}
             className="place-photo"
+            priority
           />
         </Reveal>
         <Reveal className="glass-panel place-map" delay={0.08}>
@@ -179,7 +181,11 @@ export function InformationPage({ locale }: { locale: Locale }) {
           return (
             <article className="visitor-row" key={item.icon}>
               <Reveal className="visitor-visual">
-                <MediaPanel name={item.image} locale={locale} />
+                <MediaPanel
+                  name={item.image}
+                  locale={locale}
+                  priority={index === 0}
+                />
               </Reveal>
               <Reveal className="glass-panel visitor-card" delay={0.08}>
                 <div className="visitor-card-head">
@@ -225,7 +231,12 @@ export function TourPage({ locale }: { locale: Locale }) {
       <PageHero locale={locale} page="tour" />
       <section className="container page-content tour-layout">
         <Reveal className="tour-row">
-          <MediaPanel name="introduction" locale={locale} className="tour-photo" />
+          <MediaPanel
+            name="introduction"
+            locale={locale}
+            className="tour-photo"
+            priority
+          />
           <div className="glass-panel tour-intro">
             <p>{d.tourPage.intro}</p>
           </div>
