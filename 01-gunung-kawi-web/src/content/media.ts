@@ -90,3 +90,37 @@ export const media = {
   }
 >;
 export type MediaKey = keyof typeof media;
+
+// Latar khusus layar potret: tajam di ponsel tanpa mengunduh versi lanskap penuh.
+const phone = "(max-aspect-ratio: 3/5)";
+const anyPortrait = "(orientation: portrait)";
+const fullPortrait = "(max-width: 600px) 390px, 100vw";
+export const portraitBackdrops: Partial<
+  Record<MediaKey, { src: string; media: string; sizes: string }>
+> = {
+  hero: {
+    src: "/images/reference/gunung-kawi-07-portrait.webp",
+    media: phone,
+    sizes: "60vh",
+  },
+  history: {
+    src: "/images/history/latar-belakang-sejarah-portrait.webp",
+    media: phone,
+    sizes: "60vh",
+  },
+  historyTemples: {
+    src: "/images/reference/gunung-kawi-08-portrait.webp",
+    media: phone,
+    sizes: "60vh",
+  },
+  location: {
+    src: "/images/location/latar-belakang-lokasi.webp",
+    media: anyPortrait,
+    sizes: fullPortrait,
+  },
+  tourBackdrop: {
+    src: "/images/virtual-tour/latar-belakang-vt.webp",
+    media: anyPortrait,
+    sizes: fullPortrait,
+  },
+};
