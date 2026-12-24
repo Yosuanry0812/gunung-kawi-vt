@@ -33,9 +33,13 @@ export const media = {
     id: "P08",
   },
   history: {
-    src: "/images/reference/gunung-kawi-02.webp",
+    src: "/images/history/latar-belakang-sejarah.webp",
     path: "/images/history/candi-tebing.jpg",
     id: "GK03",
+    alt: {
+      id: "Lima candi tebing Gunung Kawi di dalam ceruk pahatan, dengan pancuran air dan taman di depannya.",
+      en: "Five rock-cut shrines of Gunung Kawi in carved niches, with water spouts and a garden in front.",
+    },
   },
   historyTemples: {
     src: "/images/reference/gunung-kawi-08.webp",
@@ -58,5 +62,13 @@ export const media = {
     id: "GK07",
   },
   tour: { src: null, path: "/images/virtual-tour/preview.jpg", id: "360°" },
-} satisfies Record<string, { src: string | null; path: string; id: string }>;
+} satisfies Record<
+  string,
+  {
+    src: string | null;
+    path: string;
+    id: string;
+    alt?: { id: string; en: string };
+  }
+>;
 export type MediaKey = keyof typeof media;

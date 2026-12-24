@@ -16,7 +16,12 @@ export function MediaPanel({
   className?: string;
   priority?: boolean;
 }) {
-  const item: { src: string | null; path: string; id: string } = media[name];
+  const item: {
+    src: string | null;
+    path: string;
+    id: string;
+    alt?: Record<Locale, string>;
+  } = media[name];
   const d = dictionary(locale);
   const photograph = photographByPath.get(item.src ?? "");
   return (
@@ -24,7 +29,7 @@ export function MediaPanel({
       {item.src ? (
         <ZoomablePhoto
           src={item.src}
-          alt={photograph?.alt[locale] ?? d.common.photoAlt}
+          alt={photograph?.alt[locale] ?? item.alt?.[locale] ?? d.common.photoAlt}
           sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1100px) 55vw, 620px"
           priority={priority}
           label={d.common.zoomPhoto}
@@ -43,10 +48,19 @@ export function MediaPanel({
   );
 }
 
-export function SiteBackdrop({ name = "hero" }: { name?: MediaKey }) {
+export function SiteBackdrop({
+  name = "hero",
+  bright = false,
+}: {
+  name?: MediaKey;
+  bright?: boolean;
+}) {
   const item: { src: string | null } = media[name];
   return (
-    <div className="site-backdrop" aria-hidden="true">
+    <div
+      className={`site-backdrop ${bright ? "is-bright" : ""}`}
+      aria-hidden="true"
+    >
       {item.src && (
         <Image
           src={item.src.replace(".webp", "-backdrop.webp")}

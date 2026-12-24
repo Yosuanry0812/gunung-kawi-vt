@@ -77,7 +77,7 @@ function PageHero({
 export function HistoryPage({ locale }: { locale: Locale }) {
   return (
     <>
-      <SiteBackdrop name="history" />
+      <SiteBackdrop name="history" bright />
       <PageHero locale={locale} page="history" />
       <section className="container page-content history-content">
         {historyRows.map((row, index) => (

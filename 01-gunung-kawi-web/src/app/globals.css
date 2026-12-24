@@ -232,6 +232,13 @@ main {
     linear-gradient(0deg, rgb(4 9 6 / 30%), transparent 55%);
 }
 
+.site-backdrop.is-bright .backdrop-shade {
+  background: rgb(6 12 8 / 22%);
+}
+.site-backdrop.is-bright ~ .page-hero :is(h1, p) {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 90%), 0 2px 18px rgb(0 0 0 / 75%);
+}
+
 /* Transparent header and mobile navigation. */
 .site-header {
   position: fixed;
