@@ -2492,3 +2492,60 @@ main {
     object-position: 18% center;
   }
 }
+
+/* Kartu Lokasi: foto tegak tampil hampir utuh di samping informasi yang tersusun rapi. */
+.place-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+}
+.place-photo {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+.place-info h2 {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+}
+.place-info .place-facts {
+  margin-top: 18px;
+  gap: 0;
+}
+.place-info .place-facts > li {
+  padding: 18px 0;
+}
+.place-info .place-facts > li + li {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+.place-info .place-facts svg {
+  box-sizing: content-box;
+  margin-top: 0;
+  padding: 10px;
+  border-radius: 999px;
+  color: var(--gold-light);
+  background: rgb(216 181 72 / 16%);
+}
+@media (max-width: 1000px) {
+  .place-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .place-photo {
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .place-photo {
+    aspect-ratio: 4 / 5;
+    width: min(100%, calc((100svh - 84px) * 4 / 5));
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
+  .place-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .place-photo {
+    align-self: start;
+    width: calc((100svh - 104px) * 4 / 5);
+  }
+}

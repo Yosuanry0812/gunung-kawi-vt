@@ -74,6 +74,15 @@ export const media = {
     path: "/images/virtual-tour/latar.jpg",
     id: "GK09",
   },
+  locationPhoto: {
+    src: "/images/location/jalur-menuju-pura.webp",
+    path: "/images/location/jalur-pura.jpg",
+    id: "GK10",
+    alt: {
+      id: "Jalan setapak di tepi kolam berpancuran menuju bangunan pura beratap ijuk di kawasan Gunung Kawi.",
+      en: "A stone path beside a spouted water channel leading to thatch-roofed temple buildings at Gunung Kawi.",
+    },
+  },
   terraces: {
     src: "/images/reference/gunung-kawi-terraces.webp",
     path: "/images/location/sawah-berundak.jpg",

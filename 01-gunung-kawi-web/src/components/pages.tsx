@@ -145,7 +145,7 @@ export function LocationPage({ locale }: { locale: Locale }) {
             </ul>
           </div>
           <MediaPanel
-            name="introduction"
+            name="locationPhoto"
             locale={locale}
             className="place-photo"
             priority
