@@ -83,6 +83,15 @@ export const media = {
       en: "A stone path beside a spouted water channel leading to thatch-roofed temple buildings at Gunung Kawi.",
     },
   },
+  templePath: {
+    src: "/images/information/jalur-pura-terang.webp",
+    path: "/images/information/jalur-pura.jpg",
+    id: "GK11",
+    alt: {
+      id: "Jalan setapak dan kolam berpancuran di depan bangunan pura beratap ijuk, dengan pohon tinggi di bawah langit biru.",
+      en: "A stone path and spouted water channel before thatch-roofed temple buildings, with a tall tree under a blue sky.",
+    },
+  },
   terraces: {
     src: "/images/reference/gunung-kawi-terraces.webp",
     path: "/images/location/sawah-berundak.jpg",

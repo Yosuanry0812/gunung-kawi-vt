@@ -2549,3 +2549,24 @@ main {
     width: calc((100svh - 104px) * 4 / 5);
   }
 }
+
+/* Informasi 03: foto tegak dipotong sehemat mungkin di semua ukuran layar. */
+.visitor-visual .media-panel.is-tall img {
+  object-position: center 65%;
+}
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1099px) {
+  .visitor-visual .media-panel.is-tall {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .visitor-visual .media-panel.is-tall {
+    width: min(100%, calc((100svh - 84px) * 4 / 5));
+    height: auto;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+  }
+}

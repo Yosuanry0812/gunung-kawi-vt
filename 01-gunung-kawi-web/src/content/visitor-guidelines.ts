@@ -84,7 +84,7 @@ export const visitorGuidelines: VisitorGuideline[] = [
     },
   },
   {
-    image: "introduction",
+    image: "templePath",
     icon: "hands",
     content: {
       id: {

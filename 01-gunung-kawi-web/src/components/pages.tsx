@@ -185,6 +185,7 @@ export function InformationPage({ locale }: { locale: Locale }) {
                   name={item.image}
                   locale={locale}
                   priority={index === 0}
+                  className={item.image === "templePath" ? "is-tall" : ""}
                 />
               </Reveal>
               <Reveal className="glass-panel visitor-card" delay={0.08}>
